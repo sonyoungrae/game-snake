@@ -109,7 +109,10 @@ function reset(){
 }
 
 function setDir(x,y){
-  if(dir.x === -x && dir.y === -y) return; // no reverse
+  // Compare against nextDir (the pending move), not dir (the current move).
+  // Using dir here allowed two key presses within one tick to queue a reversal
+  // (e.g. right -> down -> up), making the snake run directly into itself.
+  if(nextDir.x === -x && nextDir.y === -y) return; // no reverse
   nextDir = {x,y};
 }
 
